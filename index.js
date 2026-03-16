@@ -1,83 +1,91 @@
-let addButton = document.getElementById('add-button');
-let textbox = document.getElementById('textbox');
-let taskPage = document.querySelector('.tasks');
-let inputContainer = document.querySelector('.text');
-let message = document.createElement('div');
+//Variables
+let addButton = document.getElementById("add-button");
+let textbox = document.getElementById("textbox");
+let taskPage = document.querySelector(".tasks");
+let inputContainer = document.querySelector(".text");
+let message = document.createElement("div");
+let i = 0;
 
+//Task Object
+let task = {
+  // id: i,
+  // taskName: '',
+  // completionStatus: false
+};
 
-localStorage.getItem('storedTask');
-
-console.log(localStorage.getItem('storedTask'));
+document.addEventListener("load", function () {
+  addTask();
+});
 
 function errorMessage() {
-    message.textContent = "Enter a task to continue...";
-    message.style.color = 'red';
-    message.style.fontWeight = '500';
-    inputContainer.append(message);
+  message.textContent = "Enter a task to continue...";
+  message.style.color = "red";
+  message.style.fontWeight = "500";
+  inputContainer.append(message);
 
-    textbox.addEventListener('focus', function(){
-        message.remove()
-    })
+  textbox.addEventListener("focus", function () {
+    message.remove();
+  });
 }
 
+function listSavedTasks() {
+  for (let index = 0; index < taskArray.length; index++) {
+    console.log(localStorage.getItem('stored'));
+  }
+}
 
+//Main Button Function
 function addTask() {
+  listSavedTasks();
+  i++;
 
-    if (textbox.value == "") {
-        errorMessage();
+  if (textbox.value == "") {
+    errorMessage();
+  } else {
+    let task = textbox.value;
 
+    let container = document.createElement("div");
+    container.setAttribute("id", "container");
+
+    let firstTask = document.createElement("h3");
+    let deleteKey = document.createElement("button");
+    let checkBox = document.createElement("input");
+    checkBox.type = "checkbox";
+
+    checkBox.setAttribute("id", "checkbox");
+    taskPage.append(container);
+    container.append(checkBox);
+    
+    firstTask.textContent = task;
+    container.append(firstTask);
+    textbox.value = "";
+
+    deleteKey.textContent = "Delete";
+    container.append(deleteKey);
+    deleteKey.setAttribute("id", "remove");
+    deleteKey.addEventListener("click", deleteTask);
+
+    checkBox.addEventListener("click", clearedTask);
+    console.log(localStorage);
+    
+    
+    function clearedTask() {
+    if (checkBox.checked == true) {
+      firstTask.style.textDecoration = "line-through";
+    } else {
+      firstTask.style.textDecoration = "none";
     }
+  }
+}
+}
 
-    else {
-        let task = textbox.value;
-
-        let container = document.createElement('div');
-        container.setAttribute('id', 'container');
-
-        let firstTask = document.createElement('h3');
-        let deleteKey = document.createElement('button');
-        let checkBox = document.createElement('input');
-        checkBox.type = 'checkbox';
-
-        checkBox.setAttribute('id', 'checkbox');
-        taskPage.append(container);
-        container.append(checkBox);
-        localStorage.setItem('storedTask', container.textContent);
-        firstTask.textContent = task;
-        container.append(firstTask);
-        textbox.value = "";
-
-        deleteKey.textContent = 'Delete';
-        container.append(deleteKey);
-        deleteKey.setAttribute('id', 'remove');
-        deleteKey.addEventListener('click', deleteTask);
-
-        checkBox.addEventListener('click', clearedTask);
-
-
-        function clearedTask() {
-            if (checkBox.checked == true) {
-                firstTask.style.textDecoration = 'line-through';
-            } else {
-                firstTask.style.textDecoration = 'none';
-            }
-        }
-
-        function deleteTask() {
-            taskPage.removeChild(container);
-        }
-    }
-
-
+function deleteTask() {
+  taskPage.removeChild(container);
 }
 
 
-document.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') {
-        if (textbox.value == "") {
-            errorMessage();
-        } else {
-            addTask();
-        }
-    }
-})
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    addTask();
+  }
+});
