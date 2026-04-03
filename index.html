@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glass Todo App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✨ Glass Tasks</h1>
+      <p class="subtitle">A clean, futuristic to-do list</p>
+    </div>
+
+    <div class="input-section">
+      <input type="text" id="todoInput" class="todo-input" placeholder="Add a new task..." autocomplete="off" autofocus>
+      <button id="addBtn" class="add-btn" onclick="addTask()">Add</button>
+    </div>
+
+    <div class="filter-section">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="todoList" class="todo-list">
+      <!-- -- Your JS will populate this -
+      <li class="todo-item">
+        <input type="checkbox" class="todo-checkbox">
+        <span class="todo-text">Your task here</span>
+        <button class="delete-btn">✗</button>
+      </li> -->
+  <script src="script.js"></script>
+</body>
+
+</html>
